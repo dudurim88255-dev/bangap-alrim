@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>반값알림 | 오늘의 특가 · 가성비 큐레이션</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffaf8;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #78716c;
+      --accent: #ff5e3a;
+      --accent-soft: #fff1ed;
+      --accent-grad: linear-gradient(135deg, #ff5e3a 0%, #ff914d 100%);
+      --border: #f0e6e1;
+      --shadow: 0 6px 20px rgba(255, 94, 58, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    .hero {
+      background: var(--accent-grad);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 14px;
+      opacity: 0.94;
+      margin-bottom: 16px;
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: transform 0.15s ease;
+    }
+    .social-btn:active { transform: scale(0.97); }
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .deal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .cat-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .date-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      font-size: 14px;
+      color: #44403c;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .price-badge {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .deal-btn {
+      display: inline-block;
+      background: var(--accent-grad);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 12px;
+    }
+    .deal-btn.muted {
+      background: #f5f5f4;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding: 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">🏷️ 매일 업데이트</div>
+      <h1>반값알림 특가 · 꿀팁 모음</h1>
+      <p>직접 비교하고 골라낸 실패 없는 가성비템만 모았어요</p>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.threads.com/@bangap.alrim" target="_blank" rel="noopener">🧵 스레드 @bangap.alrim</a>
+        <a class="social-btn" href="https://www.instagram.com/bangap.alrim/" target="_blank" rel="noopener">📷 인스타 @bangap.alrim</a>
+      </div>
+    </header>
+
+    <input id="search" class="search-box" type="search" placeholder="찾으시는 상품이나 키워드를 입력하세요" />
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">전체</button>
+      <button class="tab" data-cat="꿀팁·비교">꿀팁·비교</button>
+      <button class="tab" data-cat="생활·생필품">생활·생필품</button>
+      <button class="tab" data-cat="식품·간식">식품·간식</button>
+    </div>
+
+    <main class="deal-list" id="dealList"></main>
+
+    <footer>
+      일부 추천 상품 링크는 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로,<br />
+      이에 따른 일정액의 수수료를 제공받을 수 있습니다.<br />
+      © 반값알림 (@bangap.alrim)
+    </footer>
+  </div>
+
+  <script>
+    let allDeals = [];
+    let currentCat = 'all';
+
+    async function loadDeals() {
+      try {
+        const res = await fetch('deals.json?t=' + Date.now());
+        allDeals = await res.json();
+      } catch (e) {
+        allDeals = [];
+      }
+      render();
+    }
+
+    function render() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const filtered = allDeals.filter(d => {
+        const catOk = currentCat === 'all' || d.category === currentCat;
+        const textOk = !q || (d.title + ' ' + d.summary + ' ' + d.category).toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      const list = document.getElementById('dealList');
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty">조건에 맞는 항목이 아직 없어요.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(d => `
+        <article class="card">
+          <div class="card-top">
+            <span class="cat-tag">${d.category}</span>
+            <span class="date-tag">${d.date}</span>
+          </div>
+          <h2>${d.title}</h2>
+          <p>${d.summary}</p>
+          <div class="price-row">
+            <span class="price-badge">${d.highlight || ''}</span>
+            ${d.url
+              ? `<a class="deal-btn" href="${d.url}" target="_blank" rel="noopener">${d.cta || '보러 가기 →'}</a>`
+              : `<span class="deal-btn muted">스레드 본문 보기</span>`
+            }
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('tabs').addEventListener('click', e => {
+      if (!e.target.classList.contains('tab')) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      currentCat = e.target.dataset.cat;
+      render();
+    });
+
+    document.getElementById('search').addEventListener('input', render);
+    loadDeals();
+  </script>
+</body>
+</html>
